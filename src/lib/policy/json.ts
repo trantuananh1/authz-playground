@@ -446,8 +446,8 @@ export function validateJsonSchema(raw: unknown, src: string): JsonValidationRes
         if (targetIdx !== undefined && target !== resKey && targetIdx > index) {
           report(
             "schema",
-            "error",
-            `Resource '${resKey}' relation '${relKey}' targets '${target}', which appears later in 'resources' (target resources must come first)`,
+            "warning",
+            `Resource '${resKey}' relation '${relKey}' targets '${target}', which appears later in 'resources' (order does not matter; output is auto-sorted into dependency order)`,
             relKey,
             resKey,
           )

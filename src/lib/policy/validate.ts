@@ -98,8 +98,8 @@ export function validate(
         if (targetIdx !== undefined && target !== r.key && targetIdx > idx) {
           add(
             "schema",
-            "error",
-            `Resource '${r.key}' relation '${rel}' targets '${target}', which appears later in 'resources' (target resources must come first)`,
+            "warning",
+            `Resource '${r.key}' relation '${rel}' targets '${target}', which appears later in 'resources' (order does not matter; output is auto-sorted into dependency order)`,
             `${rk}/relation:${rel}`,
             rel,
           )

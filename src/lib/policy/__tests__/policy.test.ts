@@ -99,7 +99,8 @@ describe("diagnostics", () => {
     expect(compile('userset u where user.score > "abc"', "dsl").diagnostics[0].message).toMatch(/requires a numeric literal/)
     // out-of-order resource relation
     const unordered = compile("resource doc { actions read relations { parent: folder } }\nresource folder { actions read }", "dsl")
-    expect(unordered.diagnostics.some((d) => d.severity === "error" && d.message.includes("appears later in 'resources'"))).toBe(true)
+    expect(unordered.diagnostics.some((d) => d.severity === "warning" && d.message.includes("appears later in 'resources'"))).toBe(true)
+    expect(unordered.diagnostics.some((d) => d.severity === "error" && d.message.includes("appears later in 'resources'"))).toBe(false)
     // printDsl sorts resources into valid dependency order just like printJson
     const sortedDsl = printDsl(unordered.file!)
     expect(sortedDsl.indexOf("resource folder")).toBeLessThan(sortedDsl.indexOf("resource doc"))
@@ -443,7 +444,8 @@ describe("strict policy JSON validation", () => {
       ],
     })
     const { diagnostics } = compile(unordered, "json")
-    expect(diagnostics.some((d) => d.severity === "error" && d.message.includes("appears later in 'resources'"))).toBe(true)
+    expect(diagnostics.some((d) => d.severity === "warning" && d.message.includes("appears later in 'resources'"))).toBe(true)
+    expect(diagnostics.some((d) => d.severity === "error" && d.message.includes("appears later in 'resources'"))).toBe(false)
 
     const dsl = `resource document {
   actions read
